@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yiğitbaş Tekel - Küçükçekmece Tekel Sipariş & Gece Açık Tekel</title>
+    <meta name="description" content="Yiğitbaş Tekel Küçükçekmece ve İstanbul genelinde gece açık tekel siparişi ve hızlı içki teslimat hizmeti sunar. Premium tekel ürünleri kapınızda!">
+    <meta name="keywords" content="Küçükçekmece tekel, Küçükçekmece içki sipariş, İstanbul tekel sipariş, gece açık tekel, Yiğitbaş Tekel, Küçükçekmece tekel sipariş, İstanbul hızlı tekel teslimat, gece açık tekel siparişi">
+    <meta name="author" content="Yiğitbaş Tekel">
+
+    <!-- Open Graph (OG) / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yigitbastekel.com">
+    <meta property="og:title" content="Yiğitbaş Tekel - Küçükçekmece Tekel Sipariş">
+    <meta property="og:description" content="Küçükçekmece ve İstanbul genelinde 7/24 hızlı tekel teslimat hizmeti. Gece açık tekel siparişi için en güvenilir adres.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&q=80&w=600">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yigitbastekel.com">
+    <meta name="twitter:title" content="Yiğitbaş Tekel - Küçükçekmece Tekel Sipariş">
+    <meta name="twitter:description" content="Küçükçekmece ve İstanbul genelinde 7/24 hızlı tekel teslimat hizmeti.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&q=80&w=600">
+
+    <!-- Schema.org JSON-LD LocalBusiness Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Yiğitbaş Tekel",
+      "image": "https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&q=80&w=600",
+      "@id": "https://yigitbastekel.com/#localbusiness",
+      "url": "https://yigitbastekel.com",
+      "telephone": "+905415250757",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Küçükçekmece",
+        "addressLocality": "İstanbul",
+        "postalCode": "34290",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.0000,
+        "longitude": 28.7800
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "sameAs": [
+        "https://wa.me/905415250757"
+      ],
+      "areaServed": {
+        "@type": "Place",
+        "name": "Küçükçekmece / İstanbul"
+      },
+      "description": "Yiğitbaş Tekel Küçükçekmece ve İstanbul genelinde hızlı teslimat ve tekel sipariş hizmeti sunar."
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#dc2626',
+                            redHover: '#b91c1c',
+                            darkBg: '#09090b',
+                            cardBg: '#18181b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <!-- Custom Scrollbar Style -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-100 font-sans antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- GLOBAL LOADING OVERLAY (PERFORMANS İÇİN VARSAYILAN OLARAK GİZLENDİ) -->
+    <div id="loading-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black hidden">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center shadow-[0_0_20px_rgba(220,38,38,0.6)] animate-pulse mb-4">
+            <span class="text-2xl font-black text-white italic">Y</span>
+        </div>
+        <h2 class="text-lg font-black tracking-widest text-white uppercase">YİĞİTBAŞ TEKEL</h2>
+        <p class="text-xs text-zinc-500 mt-1">Sistem buluta bağlanıyor...</p>
+    </div>
+
+    <!-- GLOBAL TOAST BİLDİRİMİ -->
+    <div id="global-toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-2 px-6 py-3 rounded-full shadow-2xl transition-all duration-300 border bg-zinc-900 text-zinc-300 border-zinc-800 hidden">
+        <span id="toast-icon"></span>
+        <span id="toast-text" class="font-semibold text-sm tracking-wide"></span>
+    </div>
+
+    <!-- CUSTOM CONFIRM MODAL -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-zinc-950 border border-zinc-900 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-white">Emin misiniz?</h3>
+            <p id="confirm-modal-text" class="text-sm text-zinc-400"></p>
+            <div class="flex gap-3 justify-center">
+                <button id="confirm-yes-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm transition">Evet, Sil</button>
+                <button id="confirm-no-btn" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-bold rounded-xl text-sm transition">Vazgeç</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER SECTION -->
+    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo & H1 Tag -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('shop')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center shadow-[0_0_15px_rgba(220,38,38,0.4)]">
+                    <span class="text-xl font-black text-white italic">Y</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wider text-white flex items-center gap-1">
+                        YİĞİTBAŞ <span class="text-red-600">TEKEL</span>
+                    </h1>
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest -mt-1 font-bold">Premium Delivery</p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <button onclick="navigateTo('shop')" id="nav-shop-btn" class="text-sm font-semibold px-3 py-2 rounded-lg transition text-red-500 bg-red-950/10">
+                    Mağaza
+                </button>
+
+                <!-- SEPETE GİT BUTONU -->
+                <button onclick="navigateTo('cart')" id="header-cart-btn" class="relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition border bg-zinc-900 text-zinc-300 border-zinc-800 hover:text-white hover:border-zinc-700">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Sepetim</span>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-black hidden">0</span>
+                </button>
+
+                <!-- Siparişim Nerede -->
+                <button id="order-tracking-btn" onclick="navigateTo('order-status')" class="hidden flex items-center gap-2 text-xs bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-3 py-2 rounded-lg transition">
+                    <i data-lucide="package" class="w-4 h-4 text-red-500"></i>
+                    Siparişim Nerede?
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- YAŞ SINIRI DOĞRULAMA MODALI -->
+    <div id="age-gate-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-lg hidden">
+        <div class="bg-zinc-950 border border-red-900/50 rounded-2xl max-w-md w-full p-8 text-center shadow-[0_0_50px_rgba(220,38,38,0.15)] flex flex-col gap-6">
+            <div class="w-16 h-16 bg-red-950/50 border border-red-800 text-red-500 rounded-full flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+            </div>
+            <div>
+                <h3 class="text-2xl font-black text-white mb-2">Yasal Yaş Doğrulaması</h3>
+                <p class="text-sm text-zinc-400">
+                    Tütün ve alkol ürünleri kategorisine erişmektesiniz. Türkiye Cumhuriyeti yasalarına göre bu ürünlerin satışı yalnızca 18 yaş ve üzeri bireylere yapılmaktadır.
+                </p>
+            </div>
+            
+            <!-- ONAY KUTUSU (CHECKBOX) -->
+            <div class="flex items-center justify-center gap-3 bg-zinc-900/50 border border-zinc-800/80 p-4 rounded-xl">
+                <input type="checkbox" id="age-confirm-checkbox" onchange="toggleAgeConfirmBtn()" class="w-5 h-5 accent-red-600 rounded bg-zinc-950 border-zinc-800 focus:ring-red-600 focus:ring-offset-zinc-950 cursor-pointer">
+                <label for="age-confirm-checkbox" class="text-sm text-zinc-300 font-bold cursor-pointer select-none">
+                    18 yaşından büyük olduğumu onaylıyorum.
+                </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button id="age-confirm-yes-btn" onclick="confirmAge(true)" disabled class="py-3.5 bg-zinc-800 text-zinc-500 font-bold rounded-xl transition cursor-not-allowed">Evet, 18+</button>
+                <button onclick="confirmAge(false)" class="py-3.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-bold rounded-xl transition">Hayır, Değilim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[70vh]">
+
+        <!-- INDEXABLE BUT INVISIBLE SEO TEXT BLOCK -->
+        <section class="sr-only">
+            <h2>Küçükçekmece tekel sipariş</h2>
+            <p>İstanbul hızlı tekel teslimat güvencesiyle 7/24 hizmetinizdeyiz.</p>
+            <p>Gece açık tekel siparişi için en kaliteli ürünleri dakikalar içinde kapınıza getiriyoruz.</p>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- MAĞAZA TAB (#/shop) -->
+        <!-- ===================================== -->
+        <section id="shop-tab" class="space-y-8">
+            <!-- Kampanya Banner & H2 Tag -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-red-950 via-zinc-900 to-black p-8 border border-zinc-900/80 shadow-2xl">
+                <div class="relative z-10 max-w-xl">
+                    <span class="px-3 py-1 bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">
+                        7/24 Kapında Lüks Hizmet
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-4 mb-3">
+                        Küçükçekmece ve İstanbul bölgesi hızlı teslimat
+                    </h2>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+                        Siparişlerinizi en hızlı şekilde güvenle Küçükçekmece genelinde kapınıza ulaştırıyoruz. Hemen sepetinizi hazırlayın, dakikalar içinde kapınızda olsun.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="flex items-center gap-1.5 text-xs text-zinc-300 bg-zinc-800/80 px-3 py-1.5 rounded-lg border border-zinc-700/50">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-red-500"></i> Mobil Hızlı Teslimat (20-35 Dk)
+                        </span>
+                        <span class="flex items-center gap-1.5 text-xs text-zinc-300 bg-zinc-800/80 px-3 py-1.5 rounded-lg border border-zinc-700/50">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i> Küçükçekmece & Çevresi
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-radial-gradient from-red-600/10 via-transparent to-transparent pointer-events-none rounded-full blur-3xl"></div>
+            </div>
+
+            <!-- HAFTANIN KAMPANYALARI (KAMPANYA KARTLARI) -->
+            <div id="campaign-carousel-section" class="space-y-4">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <span class="flex h-3 w-3 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+                    </span>
+                    🔥 Küçükçekmece Fırsat Kampanyaları
+                </h3>
+                <div id="campaign-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Bölgesel Loading Göstergesi (Asenkron yükleme için) -->
+                    <div class="col-span-full py-6 flex items-center justify-center text-zinc-500 gap-2">
+                        <div class="w-4 h-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+                        <span class="text-xs">Fırsatlar yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arama & Filtreleme -->
+            <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <!-- Kategoriler -->
+                <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 scrollbar-none" id="category-pills">
+                    <!-- Varsayılan Geçici Kategoriler (Hızlı ilk çizim için) -->
+                    <button class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-red-600 text-white">Tümü</button>
+                    <button class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-zinc-950 text-zinc-400 border border-zinc-900">İçecekler</button>
+                    <button class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-zinc-950 text-zinc-400 border border-zinc-900">Atıştırmalıklar</button>
+                </div>
+
+                <!-- Arama -->
+                <div class="relative w-full sm:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 transform -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Premium ürün ara..." class="w-full bg-zinc-950 border border-zinc-900 rounded-xl py-2.5 pl-10 pr-4 text-sm text-gray-200 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-red-600 focus:border-red-600 transition">
+                </div>
+            </div>
+
+            <!-- Ürün Listesi Grid -->
+            <div>
+                <h3 class="text-lg font-bold text-zinc-200 mb-6 flex items-center gap-2">
+                    <span class="w-1.5 h-6 bg-red-600 rounded-full"></span>
+                    <span id="selected-category-title">Tümü</span> Kategorisindeki Ürünler
+                </h3>
+                <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    <!-- Bölgesel Ürün Yükleme İndikatörü -->
+                    <div class="col-span-full py-16 flex flex-col items-center justify-center text-zinc-500 gap-3">
+                        <div class="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+                        <span class="text-sm font-medium">Seçkin ürünler yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- SEPET TAB (#/cart) -->
+        <!-- ===================================== -->
+        <section id="cart-tab" class="space-y-8 hidden">
+            <div class="flex items-center gap-3">
+                <button onclick="navigateTo('shop')" class="p-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white rounded-xl border border-zinc-800 transition">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <span class="text-xs text-zinc-500 font-bold uppercase tracking-wider">Yiğitbaş Tekel</span>
+                    <h2 class="text-2xl font-black text-white">Alışveriş Sepetim</h2>
+                </div>
+            </div>
+
+            <div id="cart-empty-view" class="py-20 text-center bg-zinc-950 border border-zinc-900 rounded-3xl space-y-6 hidden">
+                <div class="w-16 h-16 bg-zinc-900 border border-zinc-800 text-zinc-600 rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-lg font-bold text-zinc-300">Sepetiniz Boş</h3>
+                  <p class="text-sm text-zinc-500">Küçükçekmece'nin lüks tekelinden henüz ürün eklemediniz.</p>
+                </div>
+                <button onclick="navigateTo('shop')" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition">Alışverişe Başla</button>
+            </div>
+
+            <div id="cart-filled-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sepet Listesi -->
+                <div class="lg:col-span-7 bg-zinc-950 border border-zinc-900 rounded-3xl p-6 space-y-6">
+                    <h3 class="text-lg font-black text-white border-b border-zinc-900 pb-3 flex items-center justify-between">
+                        <span>Sepetteki Ürünler</span>
+                        <span id="cart-items-count" class="text-xs text-zinc-500 font-semibold">0 farklı ürün</span>
+                    </h3>
+                    <div id="cart-items-list" class="space-y-4 divide-y divide-zinc-900">
+                        <!-- Dinamik Sepet Ürünleri -->
+                    </div>
+                    <div class="border-t border-zinc-900 pt-6 space-y-3">
+                        <div class="flex justify-between text-zinc-400 text-sm">
+                            <span>Ara Toplam:</span>
+                            <span id="cart-subtotal">0 TL</span>
+                        </div>
+                        <div class="flex justify-between text-zinc-400 text-sm">
+                            <span>Küçükçekmece Teslimat Ücreti:</span>
+                            <span class="text-emerald-500 font-semibold">ÜCRETSİZ</span>
+                        </div>
+                        <div class="flex justify-between text-white font-extrabold text-xl border-t border-zinc-900 pt-3">
+                            <span>Toplam:</span>
+                            <span id="cart-grandtotal" class="text-red-500">0 TL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sipariş Bilgileri Formu -->
+                <div class="lg:col-span-5 bg-zinc-950 border border-zinc-900 rounded-3xl p-6 space-y-6">
+                    <div>
+                        <h3 class="text-lg font-black text-white">Teslimat ve Ödeme Detayları</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Siparişinizin hızlıca hazırlanması için bilgileri doldurun.</p>
+                    </div>
+                    <form onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Ad Soyad</label>
+                            <input type="text" id="checkout-name" required placeholder="Örn: Ahmet Yılmaz" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Telefon Numarası</label>
+                            <input type="tel" id="checkout-phone" required placeholder="Örn: 0532 123 4567" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Teslimat Adresi (Küçükçekmece Bölgesi)</label>
+                            <textarea id="checkout-address" required rows="3" placeholder="Örn: Cennet Mah. Alparslan Cad. No:14 Küçükçekmece..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600 resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Ödeme Yöntemi</label>
+                            <div class="grid grid-cols-3 gap-2" id="payment-methods-container">
+                                <!-- Dinamik olarak seçilecek -->
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Sipariş Notu</label>
+                            <input type="text" id="checkout-note" placeholder="Zile basmayın vb." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                        </div>
+                        <div class="pt-4">
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-extrabold text-sm rounded-xl transition-all duration-300 shadow-xl shadow-red-600/10 flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Siparişi Gönder (<span id="checkout-btn-total">0</span> TL)
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Alt Bilgilendirme Linkleri -->
+                    <div class="border-t border-zinc-900 pt-4 flex flex-col gap-2">
+                        <a href="https://wa.me/905415250757" target="_blank" class="flex items-center justify-center gap-2 py-3 bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/20 rounded-xl text-xs font-bold hover:bg-[#25D366]/20 transition">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            Küçükçekmece WhatsApp Hızlı Destek
+                        </a>
+                        <a href="https://maps.google.com" target="_blank" class="flex items-center justify-center gap-2 py-3 bg-zinc-900 text-zinc-400 border border-zinc-800 rounded-xl text-xs font-semibold hover:text-white transition">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i>
+                            Küçükçekmece Mağaza Konumu (Google Maps)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- SİPARİŞ BAŞARILI TAB (#/order-status) -->
+        <!-- ===================================== -->
+        <section id="order-status-tab" class="max-w-2xl mx-auto py-12 text-center space-y-8 hidden">
+            <div class="w-20 h-20 bg-emerald-950/40 border border-emerald-800/80 text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-lg shadow-emerald-950/20">
+                <i data-lucide="check-circle" class="w-10 h-10 animate-bounce"></i>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs font-extrabold text-emerald-500 uppercase tracking-widest">Siparişiniz Başarıyla Alındı!</span>
+                <h2 class="text-3xl font-black text-white">Küçükçekmece Kuryemiz Yolda!</h2>
+                <p class="text-sm text-zinc-400 max-w-md mx-auto">Siparişinizi hazırlamaya başladık. Kuryelerimiz en geç 20-30 dakika içerisinde adresinizde olacaktır.</p>
+            </div>
+
+            <!-- Sipariş Bilgi Özeti -->
+            <div id="receipt-card" class="bg-zinc-950 border border-zinc-900 rounded-2xl p-6 text-left space-y-4">
+                <!-- Dinamik olarak JS ile doldurulacak -->
+            </div>
+
+            <!-- Butonlar -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="whatsapp-notify-btn" class="py-3 px-6 bg-[#25D366] hover:bg-[#20ba5a] text-black font-black rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-[#25D366]/20">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    WhatsApp ile Bildir & Hızlandır
+                </button>
+                <button onclick="navigateTo('shop')" class="py-3 px-6 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-semibold rounded-xl text-sm transition">
+                    Alışverişe Devam Et
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- ADMIN GİRİŞ & DASHBOARD (#/admin) -->
+        <!-- ===================================== -->
+        <section id="admin-tab" class="space-y-8 hidden">
+            <!-- Giriş Yapılmamışsa -->
+            <div id="admin-login-view" class="max-w-md mx-auto py-16">
+                <div class="bg-zinc-950 border border-zinc-900 rounded-3xl p-8 space-y-6 shadow-2xl">
+                    <div class="text-center space-y-2">
+                        <div class="w-12 h-12 bg-red-950/30 border border-red-900 text-red-500 rounded-2xl flex items-center justify-center mx-auto">
+                            <i data-lucide="lock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Yönetici Girişi</h3>
+                        <p class="text-xs text-zinc-500">Yönetim paneline erişmek için lütfen kimlik bilgilerinizi giriniz.</p>
+                    </div>
+                    <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-zinc-400 font-bold mb-1.5 uppercase tracking-wider">E-posta Adresi</label>
+                            <input type="email" id="admin-email-input" required placeholder="admin@yigitbastekel.com" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-red-600 placeholder-zinc-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 font-bold mb-1.5 uppercase tracking-wider">Admin Şifresi</label>
+                            <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-red-600 placeholder-zinc-700">
+                        </div>
+                        <p id="admin-login-error" class="text-xs text-red-500 font-semibold hidden"></p>
+                        <button type="submit" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-all duration-300">Sisteme Giriş Yap</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Giriş Yapılmışsa (Dashboard) -->
+            <div id="admin-dashboard-view" class="space-y-8 hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-900 pb-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                            <i data-lucide="sliders" class="text-brand-red"></i>
+                            Yönetim Paneli
+                        </h2>
+                        <p class="text-xs text-zinc-400">Küçükçekmece Şubesi Stok takibi, sipariş yönetimi ve anlık operasyon.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="playAudioNotification()" class="p-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 rounded-lg border border-zinc-800 transition" title="Zil Sesini Test Et">
+                            <i data-lucide="bell" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="handleAdminLogout()" class="flex items-center gap-2 px-4 py-2 bg-red-950/20 hover:bg-red-950/40 border border-red-900/30 text-red-400 rounded-lg text-sm transition">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            Çıkış Yap
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Özet İstatistik Kartları -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-2xl flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs text-zinc-500 font-bold uppercase tracking-wider">Toplam Teslim Satış</span>
+                            <h4 id="stat-total-sales" class="text-3xl font-black text-white">0 TL</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-emerald-950/30 text-emerald-500 border border-emerald-900/50 rounded-xl flex items-center justify-center">
+                            <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-2xl flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs text-zinc-500 font-bold uppercase tracking-wider">Aktif Siparişler</span>
+                            <h4 id="stat-active-orders" class="text-3xl font-black text-white">0</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-amber-950/30 text-amber-500 border border-amber-900/50 rounded-xl flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                    <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-2xl flex items-center justify-between">
+                        <div class="space-y-1">
+                            <span class="text-xs text-zinc-500 font-bold uppercase tracking-wider">Toplam Sipariş</span>
+                            <h4 id="stat-total-orders" class="text-3xl font-black text-white">0</h4>
+                        </div>
+                        <div class="w-12 h-12 bg-zinc-900 text-zinc-400 border border-zinc-800 rounded-xl flex items-center justify-center">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORİ YÖNETİMİ -->
+                <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-6 space-y-4">
+                    <div class="border-b border-zinc-900 pb-4">
+                        <h3 class="font-bold text-white text-lg">Kategori Yönetimi</h3>
+                        <p class="text-xs text-zinc-500">Mağaza menüsündeki ürün kategorilerini özelleştirin.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 items-end">
+                        <div class="flex-1 w-full">
+                            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Yeni Kategori Adı</label>
+                            <input type="text" id="new-category-input" placeholder="Örn: Meze & Soslar" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                        </div>
+                        <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-[11px] h-[46px] select-none w-full sm:w-auto">
+                            <input type="checkbox" id="new-category-age-restriction" class="w-4 h-4 accent-red-600 rounded bg-zinc-950 border-zinc-800 cursor-pointer">
+                            <label for="new-category-age-restriction" class="text-xs font-bold text-zinc-400 uppercase tracking-wider cursor-pointer whitespace-nowrap">18+ Yaş Sınırı</label>
+                        </div>
+                        <button type="button" onclick="handleAddCategory()" class="w-full sm:w-auto px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl transition h-[46px]">Kategori Ekle</button>
+                    </div>
+                    <div id="admin-categories-container" class="mt-4 flex flex-wrap gap-2">
+                        <!-- Kategoriler dinamik listelenecek -->
+                    </div>
+                </div>
+
+                <!-- Sipariş Yönetimi Tablosu -->
+                <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-900 pb-4 mb-6">
+                        <h3 class="font-bold text-white text-lg">Gelen Siparişler</h3>
+                        <div class="flex gap-2 overflow-x-auto pb-2 sm:pb-0" id="admin-order-filter-pills">
+                            <!-- Durum Filtreleri JS ile eklenecek -->
+                        </div>
+                    </div>
+                    <div id="admin-orders-list" class="space-y-4">
+                        <!-- Dinamik Sipariş Kartları -->
+                    </div>
+                </div>
+
+                <!-- Ürün Stok Yönetimi -->
+                <div class="bg-zinc-950 border border-zinc-900 rounded-2xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-900 pb-4 mb-6">
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Envanter / Ürün Yönetimi</h3>
+                            <p class="text-xs text-zinc-500">Yeni ürün ekle, düzenle veya stok durumlarını güncelle.</p>
+                        </div>
+                        <button onclick="openProductModal()" class="flex items-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl transition">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            Yeni Ürün Ekle
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-zinc-300">
+                            <thead class="bg-zinc-900 text-zinc-400 text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="py-3 px-4">Görsel</th>
+                                    <th class="py-3 px-4">Ürün Adı</th>
+                                    <th class="py-3 px-4">Kategori</th>
+                                    <th class="py-3 px-4">Fiyat</th>
+                                    <th class="py-3 px-4">Stok</th>
+                                    <th class="py-3 px-4 text-right">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table-body" class="divide-y divide-zinc-900">
+                                <!-- Dinamik Envanter Satırları -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MOBILE FLOATING CART (YÜZEN SEPET BUTONU) -->
+    <div id="mobile-floating-cart" class="fixed bottom-6 right-6 z-40 sm:hidden hidden">
+        <button onclick="navigateTo('cart')" class="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-extrabold px-5 py-4 rounded-full shadow-[0_4px_20px_rgba(220,38,38,0.5)] transition duration-300">
+            <i data-lucide="shopping-bag" class="w-5 h-5 animate-bounce"></i>
+            <span>Sepete Git (<span id="floating-cart-total">0</span> TL)</span>
+            <span id="floating-cart-badge" class="bg-white text-red-600 text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border border-red-600">0</span>
+        </button>
+    </div>
+
+    <!-- ÜRÜN EKLEME / DÜZENLEME MODALI -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden">
+        <div class="bg-zinc-950 border border-zinc-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="p-6 bg-gradient-to-r from-red-950 to-zinc-950 border-b border-zinc-900 flex items-center justify-between">
+                <h3 id="product-modal-title" class="text-lg font-black text-white">Yeni Ürün Ekle</h3>
+                <button onclick="closeProductModal()" class="text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="product-modal-form" onsubmit="handleProductFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="edit-product-id">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Ürün Adı</label>
+                    <input type="text" id="modal-p-name" required placeholder="Örn: Chivas Regal 18 Yıl 70cl" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Fiyat (TL)</label>
+                        <input type="number" id="modal-p-price" required placeholder="Örn: 2200" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Mevcut Stok</label>
+                        <input type="number" id="modal-p-stock" required placeholder="Örn: 12" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Kategori</label>
+                    <select id="modal-p-category" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none">
+                        <!-- JS ile dinamik doldurulacak -->
+                    </select>
+                </div>
+                
+                <!-- KAMPANYA ETİKETLERİ -->
+                <div class="grid grid-cols-2 gap-4 bg-zinc-900/50 p-3 rounded-xl border border-zinc-900">
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="modal-p-campaign" class="w-4 h-4 bg-zinc-900 border-zinc-800 rounded text-red-600 focus:ring-red-600">
+                        <label for="modal-p-campaign" class="text-xs font-bold text-zinc-400 uppercase tracking-wider cursor-pointer">Kampanyalı Ürün</label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Kampanya Etiketi</label>
+                        <input type="text" id="modal-p-campaign-text" placeholder="Örn: %15 İndirim" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5">Görsel URL</label>
+                    <input type="url" id="modal-p-image" placeholder="https://images.unsplash.com/..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:ring-1 focus:ring-red-600 focus:outline-none placeholder-zinc-600">
+                </div>
+                <div class="border-t border-zinc-900 pt-4 mt-6">
+                    <button type="submit" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-zinc-900 bg-zinc-950 mt-16 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left space-y-1">
+                <h4 class="text-sm font-black text-white tracking-wider">YİĞİTBAŞ TEKEL LÜKS DAĞITIM</h4>
+                <p class="text-xs text-zinc-500">© 2026 Yiğitbaş Tekel. Tüm hakları saklıdır. Sağlığınız için zararlı alışkanlıklardan kaçınınız.</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="navigateTo('shop')" class="text-xs text-zinc-400 hover:text-white transition">Mağaza</button>
+                <a href="https://maps.google.com" target="_blank" class="text-xs text-zinc-400 hover:text-white transition">İletişim</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================== -->
+    <!-- APP LOGIC (JAVASCRIPT) -->
+    <!-- ===================================== -->
+    <script>
+        // --- STREAMING_CHUNK:Configuring Firebase...
+        const firebaseConfig = {
+            apiKey: "AIzaSyDuhs4MEKtkLfcbfqZtXBEd5ExUBpyDFSQ",
+            authDomain: "yigitbas-6c017.firebaseapp.com",
+            projectId: "yigitbas-6c017",
+            storageBucket: "yigitbas-6c017.firebasestorage.app",
+            messagingSenderId: "96731316108",
+            appId: "1:96731316108:web:be93d6f297e581f091e0a9",
+            measurementId: "G-14PN8CZ93G"
+        };
+
+        // Initialize Firebase Only Once
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // Environment Sandbox Path Helpers (Rule 1 Compliant)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'yigitbas-tekel';
+        function getCollectionRef(colName) {
+            return db.collection('artifacts').doc(appId).collection('public').doc('data').collection(colName);
+        }
+
+        // --- STREAMING_CHUNK:Initializing state variables...
+        let categories = [
+            { name: 'İçecekler', ageRestriction: false },
+            { name: 'Atıştırmalıklar', ageRestriction: false },
+            { name: 'Sigara', ageRestriction: true },
+            { name: 'Alkol', ageRestriction: true },
+            { name: 'Su & Temel ihtiyaçlar', ageRestriction: false }
+        ];
+        let products = [];
+        let orders = [];
+        let cart = JSON.parse(localStorage.getItem('yigitbas_cart')) || [];
+        
+        let currentTab = 'shop';
+        let selectedCategory = 'Tümü';
+        let searchQuery = '';
+        let ageVerified = localStorage.getItem('yigitbas_age_verified') === 'true';
+        let selectedPaymentMethod = 'Kapıda Nakit';
+        let lastPlacedOrder = null;
+        let adminLoggedIn = false;
+        let adminFilterStatus = 'Tümü';
+        let pendingAction = null; 
+
+        let notifiedOrders = new Set();
+        let isInitialOrderLoad = true;
+
+        // --- STREAMING_CHUNK:Asynchronous non-blocking boot...
+        // Start Firebase connections as non-blocking background tasks
+        setTimeout(() => {
+            initRealtimeDatabase();
+            initFirebaseAuth();
+        }, 0);
+
+        function initFirebaseAuth() {
+            auth.onAuthStateChanged((user) => {
+                if (!user) {
+                    auth.signInAnonymously().catch(err => console.log("Anon auth error:", err));
+                    adminLoggedIn = false;
+                } else {
+                    if (!user.isAnonymous) {
+                        adminLoggedIn = true;
+                        showToast("Yönetici oturumu aktif.", "success");
+                    } else {
+                        adminLoggedIn = false;
+                    }
+                }
+                renderApp();
+            });
+        }
+
+        // Setup Realtime Database Listeners
+        function initRealtimeDatabase() {
+            // 1. Categories Listener
+            getCollectionRef('categories').onSnapshot(snapshot => {
+                if (snapshot.empty) {
+                    const defaultCats = [
+                        { name: 'İçecekler', ageRestriction: false },
+                        { name: 'Atıştırmalıklar', ageRestriction: false },
+                        { name: 'Sigara', ageRestriction: true },
+                        { name: 'Alkol', ageRestriction: true },
+                        { name: 'Su & Temel ihtiyaçlar', ageRestriction: false }
+                    ];
+                    defaultCats.forEach(cat => {
+                        getCollectionRef('categories').doc(cat.name).set({
+                            name: cat.name,
+                            ageRestriction: cat.ageRestriction
+                        });
+                    });
+                } else {
+                    categories = snapshot.docs.map(doc => ({
+                        name: doc.data().name,
+                        ageRestriction: !!doc.data().ageRestriction
+                    }));
+                    renderCategoryPills();
+                }
+            }, err => console.error("Kategori senkronizasyon hatası:", err));
+
+            // 2. Products Listener
+            getCollectionRef('products').onSnapshot(snapshot => {
+                if (snapshot.empty) {
+                    const defaultProducts = [
+                        { id: 1, name: 'Chivas Regal 12 Yıl 70cl', price: 1250, category: 'Alkol', image: 'https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&q=80&w=600', stock: 12, isCampaign: true, campaignText: '%10 İndirim' },
+                        { id: 2, name: 'Corona Extra 35.5cl', price: 95, category: 'Alkol', image: 'https://images.unsplash.com/photo-1608270176050-12ec0f509785?auto=format&fit=crop&q=80&w=600', stock: 48 },
+                        { id: 3, name: 'Premium Karışık Kuruyemiş 500g', price: 180, category: 'Atıştırmalıklar', image: 'https://images.unsplash.com/photo-1596560548464-f010687714b7?auto=format&fit=crop&q=80&w=600', stock: 20, isCampaign: true, campaignText: 'Fırsat Ürünü' },
+                        { id: 4, name: 'Pringles Original 165g', price: 85, category: 'Atıştırmalıklar', image: 'https://images.unsplash.com/photo-1566478989037-eec170784d22?auto=format&fit=crop&q=80&w=600', stock: 15 },
+                        { id: 5, name: 'Marlboro Touch Blue (Paket)', price: 77, category: 'Sigara', image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=600', stock: 100 },
+                        { id: 6, name: 'Erikli Doğal Kaynak Suyu 5L', price: 45, category: 'Su & Temel ihtiyaçlar', image: 'https://images.unsplash.com/photo-1548839130-3bfde27b47a6?auto=format&fit=crop&q=80&w=600', stock: 40 },
+                        { id: 7, name: 'Red Bull Energy Drink 250ml', price: 65, category: 'İçecekler', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=600', stock: 50, isCampaign: true, campaignText: '3 Al 2 Öde' },
+                        { id: 8, name: 'Toblerone Çikolata 100g', price: 90, category: 'Atıştırmalıklar', image: 'https://images.unsplash.com/photo-1526081347589-7fa3cb41b012?auto=format&fit=crop&q=80&w=600', stock: 25 }
+                    ];
+                    defaultProducts.forEach(p => {
+                        getCollectionRef('products').doc(p.id.toString()).set(p);
+                    });
+                } else {
+                    products = snapshot.docs.map(doc => {
+                        const data = doc.data();
+                        return { ...data, id: Number(doc.id) || doc.id };
+                    });
+                    renderProductGrid();
+                    renderCampaigns();
+                }
+            }, err => {
+                console.error("Ürün senkronizasyon hatası:", err);
+            });
+
+            // 3. Orders Listener
+            getCollectionRef('orders').onSnapshot(snapshot => {
+                const tempOrders = snapshot.docs.map(doc => doc.data());
+
+                if (!isInitialOrderLoad) {
+                    snapshot.docChanges().forEach(change => {
+                        if (change.type === "added") {
+                            const newOrder = change.doc.data();
+                            if (adminLoggedIn && !notifiedOrders.has(newOrder.id)) {
+                                showDesktopNotification(newOrder);
+                                notifiedOrders.add(newOrder.id);
+                            }
+                        }
+                    });
+                } else {
+                    // Sayfa ilk açıldığında geçmiş siparişlerin hepsine toplu bildirim gitmesini engeller
+                    tempOrders.forEach(o => notifiedOrders.add(o.id));
+                    isInitialOrderLoad = false;
+                }
+
+                orders = tempOrders;
+                orders.sort((a, b) => b.date.localeCompare(a.date));
+                
+                if (orders.length > 0 && adminLoggedIn) {
+                    playAudioNotification();
+                }
+                if (currentTab === 'admin') {
+                    renderAdminView();
+                }
+            }, err => console.error("Sipariş senkronizasyon hatası:", err));
+        }
+
+        // --- STREAMING_CHUNK:Sound and notification engine...
+        function playAudioNotification() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(587.33, audioCtx.currentTime); 
+                oscillator.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); 
+                
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.4);
+            } catch (e) {
+                console.log("Audio API desteklenmiyor.");
+            }
+        }
+
+        function requestNotificationPermission() {
+            if ("Notification" in window) {
+                if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+                    Notification.requestPermission();
+                }
+            }
+        }
+
+        function showDesktopNotification(order) {
+            if (!("Notification" in window)) return;
+            
+            if (Notification.permission === "granted") {
+                const notification = new Notification("Yiğitbaş Tekel", {
+                    body: "🔔 Yeni bir siparişiniz var.",
+                    icon: "https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&q=80&w=128"
+                });
+                
+                notification.onclick = function(event) {
+                    event.preventDefault();
+                    window.focus();
+                    navigateTo('admin');
+                };
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('global-toast');
+            const iconSpan = document.getElementById('toast-icon');
+            const textSpan = document.getElementById('toast-text');
+
+            toast.className = `fixed top-4 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-2 px-6 py-3 rounded-full shadow-2xl transition-all duration-300 border ${
+                type === 'success' ? 'bg-emerald-950 text-emerald-400 border-emerald-800' :
+                type === 'error' ? 'bg-red-950 text-red-400 border-red-900' :
+                type === 'warning' ? 'bg-amber-950 text-amber-400 border-amber-800 animate-pulse' :
+                'bg-zinc-900 text-zinc-300 border-zinc-800'
+            }`;
+
+            let iconHtml = '<i data-lucide="check-circle" class="w-5 h-5"></i>';
+            if (type === 'error') iconHtml = '<i data-lucide="alert-triangle" class="w-5 h-5"></i>';
+            if (type === 'warning') iconHtml = '<i data-lucide="bell" class="w-5 h-5 animate-bounce"></i>';
+
+            iconSpan.innerHTML = iconHtml;
+            textSpan.textContent = message;
+            toast.classList.remove('hidden');
+
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- STREAMING_CHUNK:Custom confirmation modal...
+        function customConfirm(text, onYes) {
+            const modal = document.getElementById('confirm-modal');
+            const modalText = document.getElementById('confirm-modal-text');
+            modalText.textContent = text;
+            modal.classList.remove('hidden');
+
+            document.getElementById('confirm-yes-btn').onclick = function() {
+                onYes();
+                modal.classList.add('hidden');
+            };
+            document.getElementById('confirm-no-btn').onclick = function() {
+                modal.classList.add('hidden');
+            };
+        }
+
+        // --- STREAMING_CHUNK:Navigation router...
+        function navigateTo(tabName) {
+            currentTab = tabName;
+            window.location.hash = `#/${tabName}`;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleHashChange() {
+            const hash = window.location.hash;
+            if (hash === '#/admin' || hash === '#admin') {
+                currentTab = 'admin';
+            } else if (hash === '#/cart' || hash === '#cart') {
+                currentTab = 'cart';
+            } else if (hash === '#/order-status' || hash === '#order-status') {
+                currentTab = 'order-status';
+            } else {
+                currentTab = 'shop';
+            }
+            renderApp();
+        }
+
+        window.addEventListener('hashchange', handleHashChange);
+        window.addEventListener('load', handleHashChange);
+
+        // --- STREAMING_CHUNK:Cart management logic...
+        function saveCart() {
+            localStorage.setItem('yigitbas_cart', JSON.stringify(cart));
+            updateCartBadges();
+        }
+
+        function addToCart(productId) {
+            const normalizedId = Number(productId) || productId;
+            const product = products.find(p => p.id === normalizedId);
+            if (!product) return;
+
+            if (product.stock <= 0) {
+                showToast("Bu ürün tükendi!", "error");
+                return;
+            }
+
+            const categoryObj = categories.find(c => c.name === product.category);
+            const isAgeRestricted = categoryObj ? !!categoryObj.ageRestriction : (product.category === 'Sigara' || product.category === 'Alkol');
+
+            if (isAgeRestricted && !ageVerified) {
+                pendingAction = { type: 'add_to_cart', payload: productId };
+                document.getElementById('age-gate-modal').classList.remove('hidden');
+                return;
+            }
+
+            const existing = cart.find(item => item.id === normalizedId);
+            if (existing) {
+                if (existing.quantity >= product.stock) {
+                    showToast("Stok sınırına ulaşıldı!", "warning");
+                    return;
+                }
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            saveCart();
+            showToast(`${product.name} sepete eklendi.`, "success");
+            renderApp();
+        }
+
+        function updateCartQuantity(productId, change) {
+            const normalizedId = Number(productId) || productId;
+            const item = cart.find(i => i.id === normalizedId);
+            const product = products.find(p => p.id === normalizedId);
+            if (!item || !product) return;
+
+            if (change > 0 && item.quantity >= product.stock) {
+                showToast("Daha fazla stok yok!", "warning");
+                return;
+            }
+
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== normalizedId);
+            }
+            saveCart();
+            renderApp();
+        }
+
+        function removeCartItem(productId) {
+            const normalizedId = Number(productId) || productId;
+            cart = cart.filter(i => i.id !== normalizedId);
+            saveCart();
+            showToast("Ürün sepetten çıkarıldı.", "info");
+            renderApp();
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        function updateCartBadges() {
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalCash = getCartTotal();
+            
+            const badge = document.getElementById('cart-badge');
+            if (badge) {
+                if (totalQty > 0) {
+                    badge.textContent = totalQty;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            const floatCart = document.getElementById('mobile-floating-cart');
+            if (floatCart) {
+                if (totalQty > 0 && currentTab !== 'cart') {
+                    document.getElementById('floating-cart-total').textContent = totalCash;
+                    document.getElementById('floating-cart-badge').textContent = totalQty;
+                    floatCart.classList.remove('hidden');
+                } else {
+                    floatCart.classList.add('hidden');
+                }
+            }
+        }
+
+        // --- STREAMING_CHUNK:Age Verification Handler...
+        function toggleAgeConfirmBtn() {
+            const checkbox = document.getElementById('age-confirm-checkbox');
+            const btn = document.getElementById('age-confirm-yes-btn');
+            if (checkbox && checkbox.checked) {
+                btn.removeAttribute('disabled');
+                btn.className = "py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition shadow-lg shadow-red-600/20 cursor-pointer";
+            } else {
+                btn.setAttribute('disabled', 'true');
+                btn.className = "py-3.5 bg-zinc-800 text-zinc-500 font-bold rounded-xl transition cursor-not-allowed";
+            }
+        }
+
+        function confirmAge(isOfAge) {
+            if (isOfAge) {
+                const checkbox = document.getElementById('age-confirm-checkbox');
+                if (!checkbox || !checkbox.checked) {
+                    showToast("Lütfen önce onay kutusunu işaretleyin!", "error");
+                    return;
+                }
+                ageVerified = true;
+                localStorage.setItem('yigitbas_age_verified', 'true');
+                showToast("Yaş doğrulaması başarılı.", "success");
+                document.getElementById('age-gate-modal').classList.add('hidden');
+                
+                if (pendingAction) {
+                    if (pendingAction.type === 'add_to_cart') {
+                        addToCart(pendingAction.payload);
+                    } else if (pendingAction.type === 'filter') {
+                        filterByCategory(pendingAction.payload);
+                    }
+                    pendingAction = null;
+                }
+            } else {
+                showToast("18 yaşından küçükler bu ürünlere erişemez!", "error");
+                document.getElementById('age-gate-modal').classList.add('hidden');
+                selectedCategory = 'Tümü';
+                pendingAction = null;
+            }
+            renderApp();
+        }
+
+        // --- STREAMING_CHUNK:Search and filter logic...
+        function handleSearch(val) {
+            searchQuery = val;
+            renderProductGrid();
+        }
+
+        function filterByCategory(cat) {
+            const categoryObj = categories.find(c => c.name === cat);
+            const isAgeRestricted = categoryObj ? !!categoryObj.ageRestriction : (cat === 'Sigara' || cat === 'Alkol');
+
+            if (isAgeRestricted && !ageVerified) {
+                pendingAction = { type: 'filter', payload: cat };
+                document.getElementById('age-gate-modal').classList.remove('hidden');
+                return;
+            }
+            selectedCategory = cat;
+            renderCategoryPills();
+            renderProductGrid();
+        }
+
+        // --- STREAMING_CHUNK:Order submission to Firestore...
+        async function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            let stockError = false;
+            const updatedStockMap = {};
+            products.forEach(p => {
+                const cartItem = cart.find(c => c.id === p.id);
+                if (cartItem) {
+                    if (p.stock < cartItem.quantity) {
+                        stockError = true;
+                    }
+                    updatedStockMap[p.id] = p.stock - cartItem.quantity;
+                }
+            });
+
+            if (stockError) {
+                showToast("Bazı ürünler tükendi veya yetersiz stokta!", "error");
+                return;
+            }
+
+            const name = document.getElementById('checkout-name').value;
+            const phone = document.getElementById('checkout-phone').value;
+            const address = document.getElementById('checkout-address').value;
+            const note = document.getElementById('checkout-note').value;
+
+            const newOrder = {
+                id: `YGT-${Math.floor(1000 + Math.random() * 9000)}`,
+                customerName: name,
+                phone: phone,
+                address: address,
+                paymentMethod: selectedPaymentMethod,
+                note: note,
+                items: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                })),
+                total: getCartTotal(),
+                status: 'Yeni',
+                date: new Date().toLocaleString('tr-TR')
+            };
+
+            try {
+                await getCollectionRef('orders').doc(newOrder.id).set(newOrder);
+
+                const batch = db.batch();
+                cart.forEach(item => {
+                    const productDocRef = getCollectionRef('products').doc(item.id.toString());
+                    batch.update(productDocRef, {
+                        stock: updatedStockMap[item.id]
+                    });
+                });
+                await batch.commit();
+
+                lastPlacedOrder = newOrder;
+                cart = [];
+                saveCart();
+
+                document.getElementById('order-tracking-btn').classList.remove('hidden');
+                showToast("Siparişiniz başarıyla alındı!", "success");
+                navigateTo('order-status');
+            } catch (err) {
+                console.error("Sipariş gönderme hatası:", err);
+                showToast("Sipariş kaydedilirken bir hata oluştu!", "error");
+            }
+        }
+
+        // --- STREAMING_CHUNK:WhatsApp communication...
+        function sendWhatsAppNotify(order) {
+            const phoneNum = "905415250757"; 
+            let text = `*YİĞİTBAŞ TEKEL - YENİ SİPARİŞ*\n`;
+            text += `---------------------------\n`;
+            text += `*Sipariş Kodu:* ${order.id}\n`;
+            text += `*Müşteri:* ${order.customerName}\n`;
+            text += `*Telefon:* ${order.phone}\n`;
+            text += `*Adres:* ${order.address}\n`;
+            text += `*Ödeme:* ${order.paymentMethod}\n`;
+            if (order.note) text += `*Not:* ${order.note}\n`;
+            text += `---------------------------\n`;
+            order.items.forEach(item => {
+                text += `• ${item.quantity}x ${item.name} (${item.price * item.quantity} TL)\n`;
+            });
+            text += `---------------------------\n`;
+            text += `*TOPLAM TUTAR:* ${order.total} TL\n\n`;
+            text += `_Siparişi Küçükçekmece şubesinden teslim almak üzere yola çıkarınız._`;
+
+            const encoded = encodeURIComponent(text);
+            window.open(`https://wa.me/${phoneNum}?text=${encoded}`, '_blank');
+        }
+
+        // --- STREAMING_CHUNK:Admin access...
+        async function handleAdminLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email-input').value;
+            const pw = document.getElementById('admin-password-input').value;
+            const err = document.getElementById('admin-login-error');
+
+            try {
+                await auth.signInWithEmailAndPassword(email, pw);
+                err.classList.add('hidden');
+                showToast("Yönetici girişi başarılı.", "success");
+                renderApp();
+            } catch (error) {
+                console.error("Giriş hatası:", error);
+                err.textContent = "Hatalı kimlik bilgileri girdiniz!";
+                err.classList.remove('hidden');
+            }
+        }
+
+        async function handleAdminLogout() {
+            try {
+                await auth.signOut();
+                adminLoggedIn = false;
+                document.getElementById('admin-email-input').value = '';
+                document.getElementById('admin-password-input').value = '';
+                showToast("Yönetici çıkışı yapıldı.", "info");
+                navigateTo('shop');
+            } catch (err) {
+                console.error("Çıkış hatası:", err);
+            }
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            try {
+                await getCollectionRef('orders').doc(orderId).update({ status: newStatus });
+                showToast(`Sipariş durumu "${newStatus}" olarak güncellendi.`, "success");
+            } catch (err) {
+                console.error("Sipariş güncellenemedi:", err);
+                showToast("İşlem başarısız oldu.", "error");
+            }
+        }
+
+        // --- STREAMING_CHUNK:Inventory management...
+        function openProductModal(productId = null) {
+            const modal = document.getElementById('product-modal');
+            const title = document.getElementById('product-modal-title');
+            const form = document.getElementById('product-modal-form');
+            
+            form.reset();
+            document.getElementById('edit-product-id').value = '';
+
+            const categorySelect = document.getElementById('modal-p-category');
+            categorySelect.innerHTML = categories.map(cat => `
+                <option value="${cat.name}">${cat.name}</option>
+            `).join('');
+
+            if (productId) {
+                const normalizedId = Number(productId) || productId;
+                const prod = products.find(p => p.id === normalizedId);
+                if (prod) {
+                    title.textContent = "Ürünü Düzenle";
+                    document.getElementById('edit-product-id').value = prod.id;
+                    document.getElementById('modal-p-name').value = prod.name;
+                    document.getElementById('modal-p-price').value = prod.price;
+                    document.getElementById('modal-p-stock').value = prod.stock;
+                    document.getElementById('modal-p-category').value = prod.category;
+                    document.getElementById('modal-p-image').value = prod.image;
+                    document.getElementById('modal-p-campaign').checked = !!prod.isCampaign;
+                    document.getElementById('modal-p-campaign-text').value = prod.campaignText || '';
+                }
+            } else {
+                title.textContent = "Yeni Ürün Ekle";
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        async function handleProductFormSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('modal-p-name').value;
+            const price = parseFloat(document.getElementById('modal-p-price').value);
+            const stock = parseInt(document.getElementById('modal-p-stock').value);
+            const category = document.getElementById('modal-p-category').value;
+            const image = document.getElementById('modal-p-image').value || 'https://images.unsplash.com/photo-1548839130-3bfde27b47a6?auto=format&fit=crop&q=80&w=600';
+            const isCampaign = document.getElementById('modal-p-campaign').checked;
+            const campaignText = document.getElementById('modal-p-campaign-text').value.trim();
+
+            const pId = editId ? (Number(editId) || editId) : Date.now();
+            const productDoc = {
+                id: pId,
+                name: name,
+                price: price,
+                stock: stock,
+                category: category,
+                image: image,
+                isCampaign: isCampaign,
+                campaignText: campaignText
+            };
+
+            try {
+                await getCollectionRef('products').doc(pId.toString()).set(productDoc);
+                showToast(editId ? "Ürün başarıyla güncellendi." : "Yeni ürün başarıyla eklendi.", "success");
+                closeProductModal();
+            } catch (err) {
+                console.error("Ürün kaydetme hatası:", err);
+                showToast("Ürün kaydedilemedi!", "error");
+            }
+        }
+
+        // --- STREAMING_CHUNK:Category configuration...
+        async function handleAddCategory() {
+            const input = document.getElementById('new-category-input');
+            const checkbox = document.getElementById('new-category-age-restriction');
+            const val = input.value.trim();
+            if (!val) {
+                showToast("Lütfen bir kategori adı giriniz!", "error");
+                return;
+            }
+            if (categories.some(c => c.name.toLowerCase() === val.toLowerCase())) {
+                showToast("Bu kategori zaten mevcut!", "error");
+                return;
+            }
+
+            try {
+                const isAgeRestricted = checkbox ? !!checkbox.checked : false;
+                await getCollectionRef('categories').doc(val).set({ 
+                    name: val,
+                    ageRestriction: isAgeRestricted
+                });
+                input.value = '';
+                if (checkbox) checkbox.checked = false;
+                showToast("Kategori başarıyla eklendi.", "success");
+            } catch (err) {
+                console.error("Kategori eklenemedi:", err);
+                showToast("İşlem başarısız.", "error");
+            }
+        }
+
+        function handleDeleteCategory(catName) {
+            customConfirm(`"${catName}" kategorisini silmek istediğinize emin misiniz? Kategoriye ait ürünler silinmeyecektir.`, async () => {
+                try {
+                    await getCollectionRef('categories').doc(catName).delete();
+                    showToast("Kategori başarıyla silindi.", "info");
+                    if (selectedCategory === catName) selectedCategory = 'Tümü';
+                } catch (err) {
+                    console.error("Kategori silinemedi:", err);
+                    showToast("İşlem başarısız.", "error");
+                }
+            });
+        }
+
+        function renderAdminCategories() {
+            const container = document.getElementById('admin-categories-container');
+            if (!container) return;
+            container.innerHTML = categories.map(cat => `
+                <span class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 text-zinc-300 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                    ${cat.name} ${cat.ageRestriction ? '<span class="text-red-500 font-bold text-[10px] bg-red-950/40 px-1 py-0.5 rounded border border-red-900/30">🔞 18+</span>' : ''}
+                    <button onclick="handleDeleteCategory('${cat.name}')" class="text-zinc-500 hover:text-red-500 transition ml-1">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function deleteProduct(id) {
+            if (!adminLoggedIn) {
+                showToast("Bu işlem için yönetici girişi yapmalısınız!", "error");
+                return;
+            }
+            if (!id) {
+                showToast("Geçersiz ürün kimliği!", "error");
+                return;
+            }
+            
+            customConfirm("Bu ürünü listeden silmek istediğinize emin misiniz?", async () => {
+                try {
+                    await getCollectionRef('products').doc(id.toString()).delete();
+                    showToast("Ürün başarıyla silindi.", "info");
+                } catch (err) {
+                    console.error("Ürün silinemedi:", err);
+                    showToast("İşlem başarısız. Yetkiniz olmayabilir.", "error");
+                }
+            });
+        }
+
+        // --- STREAMING_CHUNK:Page view coordinator...
+        function renderApp() {
+            const shopBtn = document.getElementById('nav-shop-btn');
+            const cartBtn = document.getElementById('header-cart-btn');
+
+            if (shopBtn) {
+                shopBtn.className = `text-sm font-semibold px-3 py-2 rounded-lg transition ${
+                    currentTab === 'shop' ? 'text-red-500 bg-red-950/10' : 'text-zinc-400 hover:text-white'
+                }`;
+            }
+            if (cartBtn) {
+                cartBtn.className = `relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition border ${
+                    currentTab === 'cart'
+                    ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
+                    : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:text-white hover:border-zinc-700'
+                }`;
+            }
+
+            document.getElementById('shop-tab').classList.add('hidden');
+            document.getElementById('cart-tab').classList.add('hidden');
+            document.getElementById('order-status-tab').classList.add('hidden');
+            document.getElementById('admin-tab').classList.add('hidden');
+
+            if (currentTab === 'shop') {
+                document.getElementById('shop-tab').classList.remove('hidden');
+                renderCategoryPills();
+                renderProductGrid();
+                renderCampaigns();
+            } else if (currentTab === 'cart') {
+                document.getElementById('cart-tab').classList.remove('hidden');
+                renderCartView();
+            } else if (currentTab === 'order-status') {
+                document.getElementById('order-status-tab').classList.remove('hidden');
+                renderOrderStatusView();
+            } else if (currentTab === 'admin') {
+                document.getElementById('admin-tab').classList.remove('hidden');
+                renderAdminView();
+                renderAdminCategories();
+            }
+
+            updateCartBadges();
+            lucide.createIcons();
+        }
+
+        // --- STREAMING_CHUNK:Pills UI rendering...
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            if (!container) return;
+            const allCats = [{ name: 'Tümü', ageRestriction: false }, ...categories];
+            container.innerHTML = allCats.map(cat => `
+                <button onclick="filterByCategory('${cat.name}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition duration-300 ${
+                    selectedCategory === cat.name
+                        ? 'bg-red-600 text-white shadow-lg shadow-red-600/15'
+                        : 'bg-zinc-950 text-zinc-400 hover:text-white border border-zinc-900'
+                }">
+                    ${cat.name} ${cat.ageRestriction ? '🔞' : ''}
+                </button>
+            `).join('');
+        }
+
+        // --- STREAMING_CHUNK:Campaign UI rendering...
+        function renderCampaigns() {
+            const container = document.getElementById('campaign-products-list');
+            const section = document.getElementById('campaign-carousel-section');
+            if (!container || !section) return;
+
+            const campaignProducts = products.filter(p => p.isCampaign);
+
+            if (campaignProducts.length === 0) {
+                // If loaded but empty, hide the section
+                if (products.length > 0) {
+                    section.classList.add('hidden');
+                }
+                return;
+            }
+            section.classList.remove('hidden');
+
+            container.innerHTML = campaignProducts.map(prod => {
+                const cartItem = cart.find(c => c.id === prod.id);
+                const actionButtonHtml = cartItem ? `
+                    <div class="flex items-center gap-1 mt-2">
+                        <div class="flex-1 flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-2 py-1">
+                            <button onclick="updateCartQuantity('${prod.id}', -1)" class="text-zinc-500 hover:text-white p-0.5">
+                                <i data-lucide="minus" class="w-3 h-3"></i>
+                            </button>
+                            <span class="text-xs font-black text-white">${cartItem.quantity}</span>
+                            <button onclick="updateCartQuantity('${prod.id}', 1)" class="text-zinc-500 hover:text-white p-0.5">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                        <button onclick="navigateTo('cart')" class="px-2 py-1 bg-red-600 hover:bg-red-700 text-white rounded-xl text-[10px] font-extrabold transition">Git</button>
+                    </div>
+                ` : `
+                    <button onclick="addToCart('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="w-full mt-2 py-1.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 bg-red-600/10 border border-red-500/20 text-red-400 hover:bg-red-600 hover:text-white transition duration-300">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        Fırsatı Yakala
+                    </button>
+                `;
+
+                return `
+                    <div class="relative bg-zinc-950 border border-red-900/40 rounded-2xl p-4 overflow-hidden shadow-lg shadow-red-900/5 flex items-center gap-4 group">
+                        <div class="absolute top-2 right-2 bg-gradient-to-r from-red-600 to-red-800 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full shadow-lg">
+                            ${prod.campaignText || 'Kampanya'}
+                        </div>
+                        <img src="${prod.image}" alt="${prod.name}" class="w-20 h-20 rounded-xl object-cover bg-zinc-900 border border-zinc-800 group-hover:scale-105 transition duration-300 flex-shrink-0">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between h-full py-1">
+                            <div>
+                                <h4 class="font-extrabold text-sm text-zinc-100 truncate">${prod.name}</h4>
+                                <p class="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold">${prod.category}</p>
+                            </div>
+                            <div class="flex items-end justify-between mt-1">
+                                <span class="font-black text-white text-sm">${prod.price} TL</span>
+                            </div>
+                            ${actionButtonHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // --- STREAMING_CHUNK:Products list rendering...
+        function renderProductGrid() {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+
+            const categoryTitle = document.getElementById('selected-category-title');
+            if (categoryTitle) categoryTitle.textContent = selectedCategory;
+
+            // Show temporary loading indicator if database hasn't loaded yet
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 flex flex-col items-center justify-center text-zinc-500 gap-3">
+                        <div class="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+                        <span class="text-sm font-medium">Seçkin ürünler yükleniyor...</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const filtered = products.filter(p => {
+                const matchesCat = selectedCategory === 'Tümü' || p.category === selectedCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-zinc-950/50 rounded-2xl border border-zinc-900/60">
+                        <p class="text-zinc-500">Aradığınız kriterlere uygun ürün bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prod => {
+                const cartItem = cart.find(c => c.id === prod.id);
+                const quantityBadgeHtml = cartItem ? `
+                    <div class="absolute top-2 right-2 bg-red-600 text-white text-xs font-black w-6 h-6 rounded-full flex items-center justify-center border-2 border-black">
+                        ${cartItem.quantity}
+                    </div>
+                ` : '';
+
+                const stockHtml = prod.stock <= 0 
+                    ? `<span class="bg-red-950 text-red-500 border border-red-900/50 text-[10px] font-black uppercase px-2 py-0.5 rounded-md">Tükendi</span>`
+                    : prod.stock < 5 
+                        ? `<span class="bg-amber-950 text-amber-500 border border-amber-900/50 text-[10px] font-black uppercase px-2 py-0.5 rounded-md">Son ${prod.stock}</span>`
+                        : prod.isCampaign 
+                            ? `<span class="bg-red-600 text-white border border-red-500/50 text-[10px] font-black uppercase px-2 py-0.5 rounded-md">${prod.campaignText || 'Kampanya'}</span>`
+                            : '';
+
+                const actionButtonHtml = cartItem ? `
+                    <div class="flex items-center gap-1">
+                        <div class="flex-1 flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-1.5">
+                            <button onclick="updateCartQuantity('${prod.id}', -1)" class="text-zinc-500 hover:text-white p-0.5">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="text-xs font-black text-white">${cartItem.quantity}</span>
+                            <button onclick="updateCartQuantity('${prod.id}', 1)" class="text-zinc-500 hover:text-white p-0.5">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <button onclick="navigateTo('cart')" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-extrabold transition">Git</button>
+                    </div>
+                ` : `
+                    <button onclick="addToCart('${prod.id}')" ${prod.stock <= 0 ? 'disabled' : ''} class="w-full py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition duration-300 ${
+                        prod.stock <= 0
+                        ? 'bg-zinc-900 text-zinc-600 cursor-not-allowed border border-zinc-800'
+                        : 'bg-zinc-900 text-white hover:bg-red-600 border border-zinc-800 hover:border-red-600 group-hover:shadow-[0_4px_12px_rgba(220,38,38,0.15)]'
+                    }">
+                        <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                        Sepete Ekle
+                    </button>
+                `;
+
+                return `
+                    <div class="group bg-zinc-950 border border-zinc-900/60 rounded-2xl overflow-hidden hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between">
+                        <div class="relative aspect-square overflow-hidden bg-zinc-900">
+                            <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-2 left-2">${stockHtml}</div>
+                            ${quantityBadgeHtml}
+                        </div>
+                        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] text-zinc-500 font-semibold tracking-wider uppercase">${prod.category}</span>
+                                <h4 class="font-bold text-zinc-200 text-sm line-clamp-2 mt-0.5 leading-snug group-hover:text-white transition">${prod.name}</h4>
+                            </div>
+                            <div class="flex flex-col gap-3 mt-auto">
+                                <div class="text-base sm:text-lg font-black text-white">${prod.price} <span class="text-xs text-red-500">TL</span></div>
+                                ${actionButtonHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // --- STREAMING_CHUNK:Cart list rendering...
+        function renderCartView() {
+            const emptyView = document.getElementById('cart-empty-view');
+            const filledView = document.getElementById('cart-filled-view');
+
+            if (cart.length === 0) {
+                emptyView.classList.remove('hidden');
+                filledView.classList.add('hidden');
+                return;
+            }
+
+            emptyView.classList.add('hidden');
+            filledView.classList.remove('hidden');
+
+            document.getElementById('cart-items-count').textContent = `${cart.length} farklı ürün`;
+            document.getElementById('cart-subtotal').textContent = `${getCartTotal()} TL`;
+            document.getElementById('cart-grandtotal').textContent = `${getCartTotal()} TL`;
+            document.getElementById('checkout-btn-total').textContent = getCartTotal();
+
+            const listContainer = document.getElementById('cart-items-list');
+            listContainer.innerHTML = cart.map(item => `
+                <div class="pt-4 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-zinc-900 border border-zinc-800">
+                        <div>
+                            <h4 class="font-extrabold text-sm sm:text-base text-zinc-100">${item.name}</h4>
+                            <span class="text-xs text-zinc-500 font-bold uppercase tracking-wider">${item.category}</span>
+                            <div class="text-sm text-red-500 font-black mt-1">${item.price} TL <span class="text-xs text-zinc-500">/ adet</span></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4">
+                        <div class="flex items-center gap-2 bg-zinc-900 px-3 py-1.5 rounded-xl border border-zinc-800">
+                            <button onclick="updateCartQuantity('${item.id}', -1)" class="text-zinc-400 hover:text-white p-0.5">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span class="text-sm font-black text-white px-2">${item.quantity}</span>
+                            <button onclick="updateCartQuantity('${item.id}', 1)" class="text-zinc-400 hover:text-white p-0.5">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="text-right min-w-[80px]">
+                            <span class="text-sm font-black text-white">${item.price * item.quantity} TL</span>
+                        </div>
+                        <button onclick="removeCartItem('${item.id}')" class="text-zinc-600 hover:text-red-500 transition p-2 bg-zinc-900/50 rounded-lg hover:bg-zinc-900">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const methodsContainer = document.getElementById('payment-methods-container');
+            const methods = ['Kapıda Nakit', 'Kapıda Kart', 'Sanal Kart'];
+            methodsContainer.innerHTML = methods.map(method => `
+                <button type="button" onclick="selectPaymentMethod('${method}')" class="py-2 px-1 text-xs font-semibold rounded-xl border transition ${
+                    selectedPaymentMethod === method
+                        ? 'bg-red-600/10 text-red-400 border-red-600'
+                        : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
+                }">
+                    ${method}
+                </button>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            renderCartView();
+        }
+
+        // --- STREAMING_CHUNK:Receipt rendering...
+        function renderOrderStatusView() {
+            const container = document.getElementById('receipt-card');
+            if (!lastPlacedOrder) {
+                container.innerHTML = `<p class="text-zinc-500 text-center">Henüz aktif sipariş bulunmamaktadır.</p>`;
+                document.getElementById('whatsapp-notify-btn').classList.add('hidden');
+                return;
+            }
+
+            document.getElementById('whatsapp-notify-btn').classList.remove('hidden');
+            document.getElementById('whatsapp-notify-btn').onclick = () => sendWhatsAppNotify(lastPlacedOrder);
+
+            const itemsHtml = lastPlacedOrder.items.map(it => `
+                <div class="flex justify-between text-xs text-zinc-300">
+                    <span>${it.quantity}x ${it.name}</span>
+                    <span>${it.price * it.quantity} TL</span>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="flex justify-between items-center border-b border-zinc-900 pb-3">
+                    <span class="text-xs text-zinc-500">Sipariş Numarası:</span>
+                    <span class="text-sm font-black text-white">${lastPlacedOrder.id}</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-zinc-900 pb-3">
+                    <span class="text-xs text-zinc-500">Müşteri / Alıcı:</span>
+                    <span class="text-sm text-zinc-300 font-semibold">${lastPlacedOrder.customerName}</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-zinc-900 pb-3">
+                    <span class="text-xs text-zinc-500">Ödeme Yöntemi:</span>
+                    <span class="text-sm text-zinc-300 font-semibold">${lastPlacedOrder.paymentMethod}</span>
+                </div>
+                <div class="border-b border-zinc-900 pb-3">
+                    <span class="text-xs text-zinc-500 block mb-1">Teslimat Adresi:</span>
+                    <span class="text-sm text-zinc-300">${lastPlacedOrder.address}</span>
+                </div>
+                <div>
+                    <span class="text-xs text-zinc-500 block mb-2">Sipariş Edilen Ürünler:</span>
+                    <div class="space-y-1">${itemsHtml}</div>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-zinc-900">
+                    <span class="text-sm font-bold text-white">Toplam Ödeme:</span>
+                    <span class="text-lg font-black text-red-500">${lastPlacedOrder.total} TL</span>
+                </div>
+            `;
+        }
+
+        // --- STREAMING_CHUNK:Admin view rendering...
+        function renderAdminView() {
+            const loginView = document.getElementById('admin-login-view');
+            const dashboardView = document.getElementById('admin-dashboard-view');
+
+            if (!adminLoggedIn) {
+                loginView.classList.remove('hidden');
+                dashboardView.classList.add('hidden');
+                return;
+            }
+
+            loginView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+
+            const totalSalesSum = orders
+                .filter(o => o.status === 'Teslim edildi')
+                .reduce((sum, o) => sum + o.total, 0);
+
+            const activeCount = orders
+                .filter(o => o.status !== 'Teslim edildi' && o.status !== 'İptal')
+                .length;
+
+            document.getElementById('stat-total-sales').textContent = `${totalSalesSum.toLocaleString('tr-TR')} TL`;
+            document.getElementById('stat-active-orders').textContent = activeCount;
+            document.getElementById('stat-total-orders').textContent = orders.length;
+
+            const filterContainer = document.getElementById('admin-order-filter-pills');
+            const statuses = ['Tümü', 'Yeni', 'Hazırlanıyor', 'Yolda', 'Teslim edildi', 'İptal'];
+            filterContainer.innerHTML = statuses.map(st => `
+                <button onclick="setAdminFilterStatus('${st}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition duration-200 ${
+                    adminFilterStatus === st
+                        ? 'bg-red-600 text-white'
+                        : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
+                }">
+                    ${st}
+                </button>
+            `).join('');
+
+            const ordersList = document.getElementById('admin-orders-list');
+            const filteredOrders = orders.filter(o => adminFilterStatus === 'Tümü' || o.status === adminFilterStatus);
+
+            if (filteredOrders.length === 0) {
+                ordersList.innerHTML = `<div class="text-center py-12 text-zinc-500">Sipariş bulunmuyor.</div>`;
+            } else {
+                ordersList.innerHTML = filteredOrders.map(order => {
+                    const orderItemsHtml = order.items.map(it => `<div>${it.quantity}x ${it.name}</div>`).join('');
+                    
+                    const cardBgClass = order.status === 'Yeni' ? 'bg-red-950/10 border-red-900/50 shadow-[0_0_15px_rgba(220,38,38,0.05)]' :
+                                        order.status === 'Hazırlanıyor' ? 'bg-zinc-900 border-zinc-800' :
+                                        order.status === 'Yolda' ? 'bg-blue-950/10 border-blue-900/30' :
+                                        order.status === 'Teslim edildi' ? 'bg-zinc-950/40 border-zinc-900 opacity-75' :
+                                        'bg-zinc-950 border-zinc-900 opacity-50 line-through';
+
+                    const badgeClass = order.status === 'Yeni' ? 'bg-red-950 text-red-400 border border-red-900' :
+                                       order.status === 'Hazırlanıyor' ? 'bg-amber-950 text-amber-400 border-amber-900' :
+                                       order.status === 'Yolda' ? 'bg-blue-950 text-blue-400 border-blue-900' :
+                                       order.status === 'Teslim edildi' ? 'bg-emerald-950 text-emerald-400 border-emerald-800' :
+                                       'bg-zinc-900 text-zinc-500';
+
+                    const actionsHtml = ['Hazırlanıyor', 'Yolda', 'Teslim edildi', 'İptal'].map(st => `
+                        <button onclick="updateOrderStatus('${order.id}', '${st}')" ${order.status === st ? 'disabled' : ''} class="px-2.5 py-1 rounded text-xs font-bold transition ${
+                            order.status === st
+                                ? 'bg-zinc-800 text-zinc-600 cursor-not-allowed'
+                                : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800'
+                        }">
+                            ${st}
+                        </button>
+                    `).join('');
+
+                    return `
+                        <div class="p-5 rounded-2xl border transition-all duration-300 ${cardBgClass}">
+                            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                                <div class="space-y-2 flex-1">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="font-black text-sm text-white">${order.id}</span>
+                                        <span class="text-[10px] text-zinc-500 font-semibold">${order.date}</span>
+                                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${badgeClass}">${order.status}</span>
+                                    </div>
+                                    <div class="text-zinc-200">
+                                        <span class="font-extrabold text-sm">${order.customerName}</span> 
+                                        <span class="text-zinc-500 mx-2">|</span> 
+                                        <span class="text-xs text-zinc-400">${order.phone}</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-400 leading-relaxed bg-zinc-950 p-2.5 rounded-lg border border-zinc-900 max-w-2xl">
+                                        <span class="font-bold text-zinc-500 block mb-1">Teslimat Adresi:</span>
+                                        ${order.address}
+                                    </p>
+                                    ${order.note ? `<p class="text-xs text-amber-400 font-medium">📌 <span class="font-bold">Not:</span> ${order.note}</p>` : ''}
+                                </div>
+                                <div class="space-y-4 md:text-right min-w-[200px]">
+                                    <div class="text-left md:text-right">
+                                        <span class="text-xs text-zinc-500 block mb-1">Alınan Ürünler:</span>
+                                        <div class="space-y-0.5 text-xs text-zinc-300">${orderItemsHtml}</div>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-zinc-500 block">Toplam Tutar:</span>
+                                        <span class="text-lg font-black text-white">${order.total} TL</span>
+                                        <span class="text-xs text-zinc-400 block italic">(${order.paymentMethod})</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-t border-zinc-900 mt-4 pt-4 flex flex-wrap gap-2 justify-between items-center">
+                                <span class="text-xs text-zinc-500">Sipariş Süreci Yönetimi:</span>
+                                <div class="flex gap-1.5">${actionsHtml}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const inventoryContainer = document.getElementById('admin-products-table-body');
+            inventoryContainer.innerHTML = products.map(prod => {
+                const stockBadgeClass = prod.stock <= 0 ? 'bg-red-950/50 text-red-500' :
+                                      prod.stock < 10 ? 'bg-amber-950/50 text-amber-400' :
+                                      'bg-zinc-900 text-zinc-300';
+
+                return `
+                    <tr class="hover:bg-zinc-900/40 transition">
+                        <td class="py-3 px-4">
+                            <img src="${prod.image}" alt="${prod.name}" class="w-10 h-10 rounded-lg object-cover bg-zinc-800">
+                        </td>
+                        <td class="py-3 px-4 font-bold text-white">${prod.name}</td>
+                        <td class="py-3 px-4 text-xs text-zinc-400">${prod.category}</td>
+                        <td class="py-3 px-4 font-black">${prod.price} TL</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-0.5 rounded text-xs font-semibold ${stockBadgeClass}">${prod.stock} Adet</span>
+                        </td>
+                        <td class="py-3 px-4 text-right space-x-2">
+                            <button onclick="openProductModal('${prod.id}')" class="p-1.5 bg-zinc-900 text-zinc-400 hover:text-white rounded border border-zinc-800 transition" title="Düzenle">
+                                <i data-lucide="edit" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deleteProduct('${prod.id}')" class="p-1.5 bg-red-950/20 text-red-500 hover:text-red-400 rounded border border-red-900/30 transition" title="Sil">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function setAdminFilterStatus(st) {
+            adminFilterStatus = st;
+            renderAdminView();
+        }
+
+        // --- STREAMING_CHUNK:App launch initialization...
+        document.addEventListener('DOMContentLoaded', () => {
+            renderApp();
+            requestNotificationPermission();
+        });
+    </script>
+</body>
+</html>
